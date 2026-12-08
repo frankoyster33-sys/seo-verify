@@ -8,9 +8,11 @@
 
 ## 一、运行方式
 
+以技能目录为当前目录运行（需 **Node 20+**）：
+
 ### 1. 单篇源文 vs 译文比对
 ```bash
-node /Users/ahao/.agents/skills/seo-verify/scripts/verify-content.mjs \
+node scripts/verify-content.mjs \
   --mode multilingual \
   --source <英文源文.md|html|json> \
   --target <小语种译文.md|html|json> \
@@ -22,7 +24,7 @@ node /Users/ahao/.agents/skills/seo-verify/scripts/verify-content.mjs \
 
 ### 2. 多语种批量交付包验证
 ```bash
-node /Users/ahao/.agents/skills/seo-verify/scripts/verify-content.mjs \
+node scripts/verify-content.mjs \
   --mode multilingual \
   --input <translation-batch.json> \
   [--glossary <术语库.json>] \

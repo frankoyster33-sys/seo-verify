@@ -37,9 +37,11 @@ description: 发布前检查草稿、HTML、WordPress payload 或多语种译文
 
 ### 1. 运行发布前确定性校验脚本
 
+以技能目录为当前目录运行（需 **Node 20+**，零外部依赖）：
+
 ```bash
 # 单语种草稿 / HTML / WordPress JSON payload
-node /Users/ahao/.agents/skills/seo-verify/scripts/verify-content.mjs \
+node scripts/verify-content.mjs \
   --input <草稿或payload文件或目录> \
   [--facts <客户事实与禁用规则json或project.md>] \
   [--site https://example.com] \

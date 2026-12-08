@@ -29,10 +29,17 @@ for (const relative of required) {
   }
 }
 
-const skill = await fs.readFile(path.join(root, "SKILL.md"), "utf8");
+const skill = (await fs.readFile(path.join(root, "SKILL.md"), "utf8")).replace(/\r\n/g, "\n");
 if (!skill.startsWith("---\n")) errors.push("SKILL.md is missing YAML frontmatter");
 if (!/^name:\s*seo-verify\s*$/m.test(skill)) errors.push("SKILL.md name is invalid");
 if (!/^description:\s*.+/m.test(skill)) errors.push("SKILL.md description is missing");
+
+for (const docFile of ["SKILL.md", "references/core-checks.md", "references/multilingual-gate.md"]) {
+  const docText = await fs.readFile(path.join(root, docFile), "utf8");
+  if (/\/Users\/[^/\s]+/.test(docText) || /[A-Za-z]:\\Users\\/.test(docText)) {
+    errors.push(`${docFile} contains hardcoded local user path`);
+  }
+}
 
 const requiredGuardrails = [
   ["Pre-publish scope boundary (not ranking)", /PRE_PUBLISH_READY|不代表.*排名/],
