@@ -1,0 +1,3 @@
+interface:
+  display_name: "SEO Verify"
+  short_description: "发布前检查草稿、HTML、WordPress payload 或多语种译文的硬伤与事实边界（不代表排名生效）"
